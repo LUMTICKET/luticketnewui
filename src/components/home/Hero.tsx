@@ -19,13 +19,15 @@ function Bars({ values }: { values: number[] }) {
 export function Hero() {
   return (
     <section className="p-2 sm:p-3">
-      <div className="relative overflow-hidden rounded-[1.75rem] bg-[linear-gradient(180deg,#0f62c9_0%,#2f8fe8_45%,#a9d4f7_100%)]">
-        {/* soft clouds */}
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-24 bottom-10 h-56 w-[28rem] rounded-full bg-white/60 blur-3xl" />
-          <div className="absolute -right-20 bottom-24 h-60 w-[30rem] rounded-full bg-white/55 blur-3xl" />
-          <div className="absolute bottom-[-4rem] left-1/4 h-48 w-[40rem] rounded-full bg-white/80 blur-3xl" />
-          <div className="absolute left-10 top-40 h-24 w-72 rounded-full bg-white/25 blur-2xl" />
+      <div className="relative overflow-hidden rounded-[1.75rem] bg-[linear-gradient(180deg,#021733_0%,#042045_55%,#0c2c56_100%)]">
+        {/* grassy hills */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%]">
+          <svg viewBox="0 0 1200 300" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+            <path d="M0 120 C200 40 380 70 560 110 C760 160 960 60 1200 100 V300 H0Z" fill="#14532d" />
+            <path d="M0 180 C220 110 420 150 620 170 C820 190 1000 120 1200 160 V300 H0Z" fill="#1f7a3d" />
+            <path d="M0 240 C240 190 460 230 680 240 C900 250 1060 205 1200 225 V300 H0Z" fill="#2f9e4f" />
+          </svg>
+          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0c2c56] to-transparent" />
         </div>
 
         <HomeNav />
