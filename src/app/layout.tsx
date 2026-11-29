@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <SiteChrome>
+        <SiteChrome hideOnHome>
           <Header />
         </SiteChrome>
         <main className="flex-1">{children}</main>

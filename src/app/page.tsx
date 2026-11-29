@@ -1,4 +1,8 @@
-import { LinkButton } from "@/components/ui/Button";
+import { Hero } from "@/components/home/Hero";
+import { PartnersStrip } from "@/components/home/PartnersStrip";
+import { StatsBento } from "@/components/home/StatsBento";
+import { BusinessesShowcase } from "@/components/home/BusinessesShowcase";
+import { EventsShowcase } from "@/components/home/EventsShowcase";
 
 export const metadata = {
   title: "Lumticket Business — Event ticketing platform",
@@ -8,33 +12,15 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <section className="flex min-h-[calc(100svh-4rem)] items-center bg-navy-950 text-white">
-      <div className="mx-auto w-full max-w-7xl px-6 py-20 sm:px-8 lg:px-12">
-        <div className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-wide text-gold-400">
-            Lumticket for event businesses
-          </p>
-          <h1 className="mt-5 text-4xl font-bold leading-tight sm:text-6xl">
-            Your home for creating and selling tickets.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-200">
-            Bring your events, ticket sales, and team together in one business workspace.
-          </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <LinkButton href="/signup" variant="accent" size="lg">
-              Create a business account
-            </LinkButton>
-            <LinkButton
-              href="/login"
-              variant="outline"
-              size="lg"
-              className="border-white text-white hover:bg-white hover:text-navy-950"
-            >
-              Log in
-            </LinkButton>
-          </div>
-        </div>
-      </div>
-    </section>
+    <>
+      <Hero />
+      <PartnersStrip />
+      <StatsBento />
+      <BusinessesShowcase />
+      <EventsShowcase />
+      <footer className="border-t border-line py-8 text-center text-xs text-ink-faint">
+        © {new Date().getFullYear()} Lumticket · A Lumina Holdings company
+      </footer>
+    </>
   );
 }
