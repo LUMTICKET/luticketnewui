@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/layout/Header";
+import { RouteHero } from "@/components/layout/RouteHero";
 import { Footer } from "@/components/layout/Footer";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
@@ -41,9 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <SiteChrome hideOnHome>
-          <Header />
-        </SiteChrome>
+        <RouteHero />
         <main className="flex-1">{children}</main>
         <SiteChrome>
           <Footer />

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HomeNav } from "@/components/home/HomeNav";
 
 /** Navy hero panel with grassy hills — the compact version of the landing page hero. */
 export function PageHero({
@@ -7,6 +8,7 @@ export function PageHero({
   intro,
   back,
   align = "left",
+  compact = false,
   children,
 }: {
   eyebrow?: string;
@@ -14,6 +16,7 @@ export function PageHero({
   intro?: React.ReactNode;
   back?: { href: string; label: string };
   align?: "left" | "center";
+  compact?: boolean;
   children?: React.ReactNode;
 }) {
   const center = align === "center";
@@ -27,10 +30,11 @@ export function PageHero({
             <path d="M0 240 C240 190 460 230 680 240 C900 250 1060 205 1200 225 V300 H0Z" fill="#2f9e4f" />
           </svg>
         </div>
+        <HomeNav />
         <div
-          className={`relative z-10 mx-auto max-w-5xl px-5 pb-20 pt-12 sm:px-8 sm:pb-24 sm:pt-16 ${
-            center ? "text-center" : ""
-          }`}
+          className={`relative z-10 mx-auto max-w-5xl px-5 sm:px-8 ${
+            compact ? "pb-16 pt-6 sm:pb-20 sm:pt-8" : "pb-20 pt-10 sm:pb-24 sm:pt-12"
+          } ${center ? "text-center" : ""}`}
         >
           {back && (
             <Link

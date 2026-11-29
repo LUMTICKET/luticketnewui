@@ -8,10 +8,10 @@ import { getStoredRole, roleLanding } from "@/lib/roles";
 import { isWorkspaceRole } from "@/lib/workspace-nav";
 
 const links = [
-  { href: "#stats", label: "About" },
-  { href: "#businesses", label: "Businesses" },
-  { href: "#events", label: "Events" },
-  { href: "#partners", label: "Partners" },
+  { href: "/#stats", label: "About" },
+  { href: "/#businesses", label: "Businesses" },
+  { href: "/#events", label: "Events" },
+  { href: "/#partners", label: "Partners" },
   { href: "/help", label: "Help" },
 ];
 
