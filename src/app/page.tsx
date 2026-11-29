@@ -18,9 +18,6 @@ export default function Home() {
       <StatsBento />
       <BusinessesShowcase />
       <EventsShowcase />
-      <footer className="border-t border-line py-8 text-center text-xs text-ink-faint">
-        © {new Date().getFullYear()} Lumticket · A Lumina Holdings company
-      </footer>
     </>
   );
 }

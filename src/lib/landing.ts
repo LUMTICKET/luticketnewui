@@ -58,28 +58,24 @@ export const businessTypes = [
 
 export const showcaseEvents = [
   {
-    title: "Lake of Stars Weekend",
-    meta: "Festival · Mangochi",
+    title: "Festivals",
+    body: "Create ticket types for multi-day festivals.",
     image: unsplash("1514525253161-7a46d19cd819"),
-    tag: "Selling fast",
   },
   {
-    title: "Live Nights Concert",
-    meta: "Concert · Lilongwe",
+    title: "Concerts",
+    body: "Set up tickets for your next live show.",
     image: unsplash("1501386761578-eac5c94b800a"),
-    tag: "On sale",
   },
   {
-    title: "Business Leaders Summit",
-    meta: "Conference · Blantyre",
+    title: "Conferences",
+    body: "Issue passes for talks, summits and workshops.",
     image: unsplash("1540575467063-178a50c2df87"),
-    tag: "On sale",
   },
   {
-    title: "Rooftop Party Night",
-    meta: "Party · Lusaka",
+    title: "Parties",
+    body: "Make tickets for club nights and private parties.",
     image: unsplash("1492684223066-81342ee5ff30"),
-    tag: "Selling fast",
   },
 ];
 
