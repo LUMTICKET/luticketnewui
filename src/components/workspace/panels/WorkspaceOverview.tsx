@@ -596,6 +596,7 @@ export function WorkspaceOverview() {
             No ticket purchases yet. They’ll be listed here the moment a customer buys.
           </p>
         ) : (
+          <>
           <ul className="mt-4 flex flex-col gap-2.5 md:hidden">
             {history.map((row) => (
               <li key={row.id} className="glass-soft flex items-center gap-3 rounded-2xl p-3">
@@ -649,6 +650,7 @@ export function WorkspaceOverview() {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </section>
 
