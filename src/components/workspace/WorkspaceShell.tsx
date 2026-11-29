@@ -29,6 +29,37 @@ const PRIMARY_ACTION: Record<WorkspaceRole, { slug: string; label: string }> = {
   staff: { slug: "kyc", label: "Review KYC" },
 };
 
+/** The four slugs pinned to the mobile bottom bar per role; everything else lives under the three-dot menu. */
+const MOBILE_TABS: Record<WorkspaceRole, string[]> = {
+  "bus-operator": ["", "trips", "bookings", "scanning"],
+  courier: ["", "parcels", "dispatch", "scanning"],
+  organizer: ["", "events", "scanning", "reports"],
+  agent: ["", "sell", "transactions", "reconciliation"],
+  staff: ["", "kyc", "operators", "support"],
+};
+
+const SHORT_LABEL: Record<string, string> = {
+  "": "Home",
+  trips: "Trips",
+  bookings: "Bookings",
+  scanning: "Scan",
+  parcels: "Parcels",
+  dispatch: "Dispatch",
+  events: "Events",
+  reports: "Reports",
+  sell: "Sell",
+  transactions: "Sales",
+  reconciliation: "Day end",
+  kyc: "KYC",
+  operators: "Operators",
+  support: "Support",
+};
+
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? "Good morning," : h < 18 ? "Good afternoon," : "Good evening,";
+}
+
 type ShellState = "checking" | "ready" | "wrong-role" | "denied";
 
 function loginUrl(role: WorkspaceRole) {
@@ -51,6 +82,16 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
   const [signingOut, setSigningOut] = useState(false);
   const [query, setQuery] = useState("");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMoreOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [moreOpen]);
 
   useEffect(() => {
     let cancelled = false;
@@ -255,7 +296,7 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
       <div className="workspace-shell glass-canvas min-h-screen lg:h-dvh lg:min-h-0 lg:overflow-hidden">
         <div className="flex min-h-screen flex-col lg:h-full lg:min-h-0 lg:overflow-hidden">
           {/* top bar */}
-          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 bg-[#061327]/80 px-4 backdrop-blur-xl sm:px-6 lg:static lg:h-20 lg:gap-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none">
+          <header className="hidden h-20 shrink-0 items-center gap-0 lg:flex">
             <div
               className={`flex shrink-0 items-center justify-between lg:px-2 ${
                 sidebarCollapsed ? "lg:w-24" : "lg:w-72 lg:px-9"
@@ -355,25 +396,49 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
             </div>
           </header>
 
-          <nav
-            aria-label={`${config.workspace} sections`}
-            className="flex gap-2 overflow-x-auto border-b border-white/10 px-4 py-2.5 lg:hidden"
-          >
-            {items.map((item) => (
+          {/* mobile top bar */}
+          <header className="flex shrink-0 items-center gap-3 px-5 pb-2 pt-[max(1.25rem,env(safe-area-inset-top))] lg:hidden">
+            {isOverview ? (
+              <>
+                <span
+                  aria-hidden
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold-500 text-lg font-semibold text-navy-950 ring-2 ring-white/20"
+                >
+                  {displayName.charAt(0).toUpperCase()}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs text-navy-200">{greeting()}</p>
+                  <p className="truncate text-xl font-semibold leading-tight text-white">{displayName}</p>
+                </div>
+              </>
+            ) : (
+              <>
+                <Link
+                  href={config.landing}
+                  aria-label="Back to overview"
+                  className="glass-soft flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M15 5l-7 7 7 7" />
+                  </svg>
+                </Link>
+                <p className="min-w-0 flex-1 truncate text-lg font-semibold text-white">
+                  {items.find((item) => item.href === activeHref)?.label ?? config.workspace}
+                </p>
+              </>
+            )}
+            {auditItem && (
               <Link
-                key={item.href}
-                href={item.href}
-                aria-current={item.href === activeHref ? "page" : undefined}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                  item.href === activeHref
-                    ? "bg-gold-500 text-navy-950"
-                    : "bg-white/10 text-navy-100 hover:text-white"
-                }`}
+                href={auditItem.href}
+                aria-label="Activity"
+                className="glass-soft flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white"
               >
-                {item.label}
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15L6 16zM10 20a2 2 0 004 0" />
+                </svg>
               </Link>
-            ))}
-          </nav>
+            )}
+          </header>
 
           <div className="flex min-h-0 flex-1">
             {/* sidebar */}
@@ -463,7 +528,7 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
               </div>
             </aside>
 
-            <main className="glass-scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain px-4 pb-16 pt-4 sm:px-6 lg:px-6">
+            <main className="glass-scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain px-4 pb-32 pt-3 sm:px-6 lg:px-6 lg:pb-16 lg:pt-4">
               <div className="w-full">
                 {staffPreview && (
                   <p role="note" className="mb-6 rounded-xl bg-warning-surface px-4 py-3 text-sm text-warning">
@@ -481,6 +546,132 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
             </main>
           </div>
         </div>
+
+        {/* mobile bottom bar: four pinned tabs + a three-dot menu */}
+        {(() => {
+          const tabs = MOBILE_TABS[role]
+            .map((slug) => items.find((item) => item.href === workspaceHref(role, slug)))
+            .filter(Boolean) as typeof items;
+          const tabHrefs = new Set(tabs.map((tab) => tab.href));
+          const rest = items.filter((item) => !tabHrefs.has(item.href));
+          const moreActive = Boolean(activeHref) && !tabHrefs.has(activeHref as string);
+          return (
+            <>
+              <nav
+                aria-label={`${config.workspace} tabs`}
+                className="fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden"
+              >
+                <ul className="glass flex items-center justify-between rounded-[2rem] bg-[#0a1c38]/80 p-2 shadow-2xl shadow-black/40">
+                  {tabs.map((tab) => {
+                    const slug = tab.href === config.landing ? "" : tab.href.slice(config.landing.length + 1);
+                    const active = tab.href === activeHref;
+                    return (
+                      <li key={tab.href}>
+                        <Link
+                          href={tab.href}
+                          aria-label={tab.label}
+                          aria-current={active ? "page" : undefined}
+                          className={`flex h-12 items-center justify-center gap-2 rounded-full text-sm font-semibold transition-all ${
+                            active ? "bg-gold-500 px-4 text-navy-950" : "w-12 text-navy-200 hover:text-white"
+                          }`}
+                        >
+                          <NavIcon slug={slug} size={21} />
+                          {active && <span>{SHORT_LABEL[slug] ?? tab.label.split(" ")[0]}</span>}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                  <li>
+                    <button
+                      type="button"
+                      aria-label="More"
+                      aria-haspopup="dialog"
+                      aria-expanded={moreOpen}
+                      onClick={() => setMoreOpen(true)}
+                      className={`flex h-12 w-12 items-center justify-center rounded-full transition-colors ${
+                        moreActive ? "bg-gold-500 text-navy-950" : "text-navy-200 hover:text-white"
+                      }`}
+                    >
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                        <circle cx="5" cy="12" r="1.9" />
+                        <circle cx="12" cy="12" r="1.9" />
+                        <circle cx="19" cy="12" r="1.9" />
+                      </svg>
+                    </button>
+                  </li>
+                </ul>
+              </nav>
+
+              {moreOpen && (
+                <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="More">
+                  <button
+                    type="button"
+                    aria-label="Close menu"
+                    onClick={() => setMoreOpen(false)}
+                    className="absolute inset-0 bg-black/55 backdrop-blur-sm"
+                  />
+                  <div className="glass-canvas absolute inset-x-0 bottom-0 max-h-[80dvh] overflow-y-auto rounded-t-[2rem] border-t border-white/15 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 shadow-2xl">
+                    <span aria-hidden className="mx-auto block h-1 w-10 rounded-full bg-white/25" />
+                    <div className="mt-4 flex items-center justify-between">
+                      <p className="text-base font-semibold text-white">More</p>
+                      <button
+                        type="button"
+                        onClick={() => setMoreOpen(false)}
+                        aria-label="Close"
+                        className="glass-soft flex h-9 w-9 items-center justify-center rounded-full text-white"
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                          <path d="M6 6l12 12M18 6L6 18" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <ul className="mt-4 grid grid-cols-3 gap-3">
+                      {rest.map((item) => {
+                        const slug = item.href.slice(config.landing.length + 1);
+                        const active = item.href === activeHref;
+                        return (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={() => setMoreOpen(false)}
+                              aria-current={active ? "page" : undefined}
+                              className={`flex h-full flex-col items-center gap-2 rounded-2xl px-2 py-4 text-center text-xs font-medium leading-tight ${
+                                active ? "bg-gold-500 text-navy-950" : "glass-soft text-navy-50"
+                              }`}
+                            >
+                              <span className={active ? "text-navy-950" : "text-gold-300"}>
+                                <NavIcon slug={slug} size={22} />
+                              </span>
+                              {item.label}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+
+                    <div className="mt-5 flex flex-col gap-2 border-t border-white/10 pt-4 text-sm">
+                      <Link href="/help" onClick={() => setMoreOpen(false)} className="glass-soft rounded-2xl px-4 py-3 font-medium text-white">
+                        Help centre
+                      </Link>
+                      <Link href="/" className="glass-soft rounded-2xl px-4 py-3 font-medium text-white">
+                        Lumticket public site ↗
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={signOut}
+                        disabled={signingOut}
+                        className="rounded-2xl bg-error/20 px-4 py-3 text-left font-semibold text-[#ffb3ba] disabled:opacity-50"
+                      >
+                        {signingOut ? "Signing out…" : "Sign out"}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </>
+          );
+        })()}
       </div>
     </WorkspaceContext.Provider>
   );

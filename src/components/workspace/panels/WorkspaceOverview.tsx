@@ -352,8 +352,8 @@ export function WorkspaceOverview() {
   return (
     <div className="flex flex-col gap-5">
       {/* header */}
-      <section className="flex flex-wrap items-end justify-between gap-4 px-1 pt-1">
-        <div className="min-w-0">
+      <section className="flex flex-wrap items-end justify-end gap-4 px-1 pt-1 empty:hidden lg:justify-between">
+        <div className="hidden min-w-0 lg:block">
           <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{config.workspace}</h1>
           <p className="mt-1.5 max-w-xl text-sm text-navy-200">
             Welcome{firstName ? `, ${firstName}` : ""}. {content.tagline}
@@ -416,7 +416,7 @@ export function WorkspaceOverview() {
       {/* hero + analytics */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
         {/* current ticket */}
-        <section aria-label="Current ticket" className={`${glassPanel} flex min-h-[23rem] flex-col`}>
+        <section aria-label="Current ticket" className={`${glassPanel} flex min-h-[29rem] flex-col sm:min-h-[23rem]`}>
           {slide?.image && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -438,7 +438,7 @@ export function WorkspaceOverview() {
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#0a1c38] via-[#0a1c38]/75 to-transparent sm:via-[#0a1c38]/55" />
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#061327]/80 to-transparent" />
 
-          <div className="relative flex flex-1 flex-col justify-center px-6 pb-28 pt-8 sm:px-9">
+          <div className="relative flex flex-1 flex-col justify-center px-6 pb-44 pt-8 sm:px-9 sm:pb-28">
             <p className="flex items-center gap-2 text-xs font-medium text-gold-300">
               <Dot tone="gold" /> {slide ? "Current ticket" : "No tickets yet"}
             </p>
@@ -596,7 +596,25 @@ export function WorkspaceOverview() {
             No ticket purchases yet. They’ll be listed here the moment a customer buys.
           </p>
         ) : (
-          <div className="glass-scrollbar mt-3 overflow-x-auto">
+          <ul className="mt-4 flex flex-col gap-2.5 md:hidden">
+            {history.map((row) => (
+              <li key={row.id} className="glass-soft flex items-center gap-3 rounded-2xl p-3">
+                <TicketThumb src={row.image} className="h-12 w-12 shrink-0 rounded-xl" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium text-white">{row.event}</p>
+                  <p className="mt-0.5 text-xs text-navy-200">
+                    {row.quantity} ticket{row.quantity === 1 ? "" : "s"}
+                    {row.at ? ` · ${row.at.toLocaleDateString(undefined, { day: "numeric", month: "short" })}` : ""}
+                  </p>
+                </div>
+                <div className="flex shrink-0 flex-col items-end gap-1.5">
+                  <p className="text-sm font-semibold tabular-nums text-white">{formatPrice(row.amount, row.currency)}</p>
+                  <StatusPill status={row.status} />
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="glass-scrollbar mt-3 hidden overflow-x-auto md:block">
             <table className="w-full min-w-[40rem] border-separate border-spacing-y-2 text-sm">
               <thead>
                 <tr>
@@ -635,7 +653,26 @@ export function WorkspaceOverview() {
       </section>
 
       {/* quick access */}
-      <nav aria-label="Quick access" className="flex flex-wrap gap-2 px-1">
+      <section aria-label="Quick access" className={`${glassPanel} p-5 lg:hidden`}>
+        <h2 className="text-sm font-medium text-white">Quick access</h2>
+        <ul className="mt-4 grid grid-cols-4 gap-2">
+          {content.actions.slice(0, 4).map((action, index) => (
+            <li key={action.slug}>
+              <Link href={workspaceHref(role, action.slug)} className="flex flex-col items-center gap-2 text-center">
+                <span
+                  className={`flex h-14 w-14 items-center justify-center rounded-full ${
+                    index === 0 ? "bg-gold-500 text-navy-950" : "bg-white/10 text-gold-300"
+                  }`}
+                >
+                  <NavIcon slug={action.slug} size={22} />
+                </span>
+                <span className="text-[11px] font-medium leading-tight text-navy-100">{action.title}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <nav aria-label="Quick access" className="hidden flex-wrap gap-2 px-1 lg:flex">
         {content.actions.map((action) => (
           <Link
             key={action.slug}
