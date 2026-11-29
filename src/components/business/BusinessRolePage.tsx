@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LinkButton } from "@/components/ui/Button";
+import { PageHero } from "@/components/layout/PageHero";
 
 export interface BusinessRoleContent {
   eyebrow: string;
@@ -18,43 +19,33 @@ export function BusinessRolePage({ content }: { content: BusinessRoleContent }) 
 
   return (
     <div>
-      <section className="bg-navy-950">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <PageHero
+        back={{ href: "/business", label: "Partner with us" }}
+        eyebrow={eyebrow}
+        title={title}
+        intro={intro}
+      >
+        <div className="flex flex-wrap gap-3">
+          <LinkButton href="/signup" variant="accent" size="lg">
+            Start onboarding
+          </LinkButton>
           <Link
-            href="/business"
-            className="text-xs font-semibold uppercase tracking-wide text-navy-300 hover:text-gold-400"
+            href="#requirements"
+            className="inline-flex h-13 items-center justify-center rounded-full bg-white/15 px-6 text-base font-semibold text-white backdrop-blur hover:bg-white/25"
           >
-            ← Partner with us
+            View requirements
           </Link>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-gold-400">
-            {eyebrow}
-          </p>
-          <h1 className="mt-3 max-w-2xl text-3xl font-bold text-white sm:text-4xl">
-            {title}
-          </h1>
-          <p className="mt-4 max-w-xl text-navy-200">{intro}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <LinkButton href="/signup" variant="accent" size="lg">
-              Start onboarding
-            </LinkButton>
-            <Link
-              href="#requirements"
-              className="inline-flex h-13 items-center justify-center rounded-full border border-navy-700 px-6 text-base font-semibold text-white hover:border-gold-500"
-            >
-              View requirements
-            </Link>
-          </div>
         </div>
-      </section>
+      </PageHero>
 
       {/* Benefits */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
+        <h2 className="text-2xl font-medium tracking-tight tracking-tight text-navy-950 sm:text-3xl">
           Why partner with Lumticket
         </h2>
         <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((b) => (
-            <div key={b.title}>
+            <div key={b.title} className="rounded-3xl bg-surface-alt p-6">
               <span
                 aria-hidden
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-gold-100 text-gold-700"
@@ -73,18 +64,18 @@ export function BusinessRolePage({ content }: { content: BusinessRoleContent }) 
       </section>
 
       {/* How it works */}
-      <section className="border-y border-line bg-surface">
+      <section className="mx-2 rounded-[1.75rem] bg-surface-sunken sm:mx-3">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
+          <h2 className="text-2xl font-medium tracking-tight tracking-tight text-navy-950 sm:text-3xl">
             How it works
           </h2>
           <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
-              <div key={step.title}>
+              <div key={step.title} className="rounded-3xl bg-white p-6">
                 <span className="text-sm font-bold text-gold-600">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-2 text-lg font-bold text-navy-950">
+                <h3 className="mt-2 text-lg font-medium tracking-tight text-navy-950">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">
@@ -102,8 +93,8 @@ export function BusinessRolePage({ content }: { content: BusinessRoleContent }) 
         className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
       >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_1fr]">
-          <div className="rounded-2xl border border-line p-6 sm:p-8">
-            <h2 className="text-lg font-bold text-navy-950">
+          <div className="rounded-3xl border border-line p-6 sm:p-8">
+            <h2 className="text-lg font-medium tracking-tight text-navy-950">
               What you&apos;ll need to verify
             </h2>
             <p className="mt-1 text-sm text-ink-muted">
@@ -124,8 +115,8 @@ export function BusinessRolePage({ content }: { content: BusinessRoleContent }) 
             </ul>
           </div>
 
-          <div className="rounded-2xl bg-surface-alt p-6 sm:p-8">
-            <h2 className="text-lg font-bold text-navy-950">Getting paid</h2>
+          <div className="rounded-3xl bg-gold-100 p-6 sm:p-8">
+            <h2 className="text-lg font-medium tracking-tight text-navy-950">Getting paid</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">
               {payout}
             </p>
@@ -146,9 +137,9 @@ export function BusinessRolePage({ content }: { content: BusinessRoleContent }) 
       </section>
 
       {/* FAQ */}
-      <section className="border-t border-line bg-surface">
+      <section>
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
+          <h2 className="text-2xl font-medium tracking-tight tracking-tight text-navy-950 sm:text-3xl">
             Frequently asked questions
           </h2>
           <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
@@ -168,9 +159,9 @@ export function BusinessRolePage({ content }: { content: BusinessRoleContent }) 
 
       {/* Final CTA */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start gap-4 rounded-2xl bg-navy-950 p-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col items-start gap-4 rounded-3xl bg-navy-950 p-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-lg font-bold text-white">
+            <h2 className="text-lg font-medium tracking-tight text-white">
               Ready to submit your documents?
             </h2>
             <p className="mt-1 text-sm text-navy-300">

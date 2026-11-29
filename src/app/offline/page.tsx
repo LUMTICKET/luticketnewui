@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LinkButton } from "@/components/ui/Button";
+import { PageHero } from "@/components/layout/PageHero";
 
 export const metadata = {
   title: "You're offline — Lumticket",
@@ -7,42 +8,32 @@ export const metadata = {
 
 export default function OfflinePage() {
   return (
-    <div className="mx-auto flex min-h-[70vh] max-w-md flex-col items-center justify-center px-4 py-16 text-center sm:px-6">
-      <span
-        aria-hidden
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-gold-100 text-gold-700"
+    <div>
+      <PageHero
+        align="center"
+        eyebrow="No connection"
+        title="You're offline"
+        intro="This page hasn't been saved for offline use yet. Reconnect to search or book."
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
-          <path
-            d="M3 9l9-6 9 6M4 10v9h16v-9M9.5 21v-6h5v6"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M3 3l18 18"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-        </svg>
-      </span>
-      <h1 className="mt-5 text-2xl font-bold text-navy-950">
-        You&apos;re offline
-      </h1>
-      <p className="mt-2 text-sm text-ink-muted">
-        This page hasn&apos;t been saved for offline use yet. Recently
-        viewed tickets and parcel status stay available without a
-        connection — reconnect to search or book.
-      </p>
-      <LinkButton href="/" variant="primary" size="md" className="mt-6">
-        Back to home
-      </LinkButton>
-      <p className="mt-4 text-xs text-ink-faint">
-        <Link href="/parcels">Track a parcel</Link> and saved QR tickets may
-        still work offline.
-      </p>
+        <LinkButton href="/" variant="accent" size="lg">
+          Back to home
+        </LinkButton>
+      </PageHero>
+      <div className="mx-auto max-w-xl px-4 py-12 sm:px-6">
+        <div className="rounded-3xl bg-surface-alt p-6 text-center sm:p-8">
+          <span aria-hidden className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-gold-700">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01M3 3l18 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          <h2 className="mt-4 text-lg font-medium tracking-tight text-navy-950">Still available offline</h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+            Recently viewed tickets and parcel status stay available without a connection.{" "}
+            <Link href="/parcels" className="font-medium text-navy-950 underline">Track a parcel</Link>{" "}
+            and saved QR tickets may still work.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

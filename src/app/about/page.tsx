@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LinkButton } from "@/components/ui/Button";
 import { countries } from "@/lib/data";
+import { PageHero } from "@/components/layout/PageHero";
 import { LogoFull } from "@/components/layout/Logo";
 
 export const metadata = {
@@ -46,32 +47,19 @@ const principles = [
 export default function AboutPage() {
   return (
     <div>
-      <section className="bg-navy-950">
-        <div className="mx-auto flex max-w-5xl flex-col items-start gap-10 px-4 py-16 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-          <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-gold-400">
-            Lumina Holdings Ltd
-          </p>
-          <h1 className="mt-3 max-w-2xl text-3xl font-bold text-white sm:text-4xl">
-            One platform for bus travel, parcels, and event tickets across
-            the SADC region
-          </h1>
-          <p className="mt-4 max-w-xl text-navy-200">
-            Lumticket is a modular, API-first platform: each service —
-            buses, parcels, events — operates independently while staying
-            fully connected, so new operators, agents, and countries can be
-            added without rebuilding the core.
-          </p>
-          </div>
-          <LogoFull tone="light" width={220} className="shrink-0" />
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Lumina Holdings Ltd"
+        title="One platform for bus travel, parcels, and event tickets across the SADC region"
+        intro="Lumticket is a modular, API-first platform: each service — buses, parcels, events — operates independently while staying fully connected, so new operators, agents, and countries can be added without rebuilding the core."
+      >
+        <LogoFull tone="light" width={180} />
+      </PageHero>
 
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-        <h2 className="text-lg font-bold text-navy-950">What we do</h2>
+        <h2 className="text-lg font-medium tracking-tight text-navy-950">What we do</h2>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {modules.map((m) => (
-            <div key={m.title} className="rounded-2xl border border-line p-5">
+            <div key={m.title} className="rounded-3xl bg-surface-alt p-6">
               <h3 className="font-bold text-navy-950">{m.title}</h3>
               <p className="mt-2 text-sm text-ink-muted">{m.body}</p>
             </div>
@@ -79,9 +67,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-surface-alt">
+      <section className="bg-surface-alt mx-2 rounded-[1.75rem] sm:mx-3">
         <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-          <h2 className="text-lg font-bold text-navy-950">How we work</h2>
+          <h2 className="text-lg font-medium tracking-tight text-navy-950">How we work</h2>
           <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
             {principles.map((p) => (
               <div key={p.title} className="flex gap-3">
@@ -100,7 +88,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-        <h2 className="text-lg font-bold text-navy-950">Where we operate</h2>
+        <h2 className="text-lg font-medium tracking-tight text-navy-950">Where we operate</h2>
         <p className="mt-2 max-w-xl text-sm text-ink-muted">
           Live in Malawi, Zambia, and Zimbabwe today, with more SADC markets
           on the way.
@@ -109,7 +97,7 @@ export default function AboutPage() {
           {countries.map((c) => (
             <span
               key={c.code}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm text-ink"
+              className="inline-flex items-center gap-1.5 rounded-full bg-surface-sunken px-3 py-1.5 text-sm text-ink"
             >
               <span aria-hidden>{c.flag}</span>
               {c.name}
@@ -122,7 +110,7 @@ export default function AboutPage() {
       <section className="border-t border-line">
         <div className="mx-auto flex max-w-5xl flex-col items-start gap-4 px-4 py-14 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div>
-            <h2 className="text-lg font-bold text-navy-950">
+            <h2 className="text-lg font-medium tracking-tight text-navy-950">
               Booking a trip, or running one?
             </h2>
             <p className="mt-1 text-sm text-ink-muted">

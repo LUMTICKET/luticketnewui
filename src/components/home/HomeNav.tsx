@@ -70,6 +70,12 @@ export function HomeNav() {
         )}
       </div>
 
+      {!loggedIn && (
+        <Link href="/signup" className={`${pill} ml-auto h-9 bg-gold-400 px-4 text-navy-950 hover:bg-gold-300 sm:hidden`}>
+          Sign up
+        </Link>
+      )}
+
       <button
         type="button"
         aria-label={open ? "Close menu" : "Open menu"}

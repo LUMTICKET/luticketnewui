@@ -64,7 +64,7 @@ export function Hero() {
         </div>
 
         {/* floating cards */}
-        <div className="relative z-10 mx-auto mt-10 h-[20rem] max-w-6xl overflow-hidden sm:h-[24rem]" style={{ perspective: "1400px" }}>
+        <div className="relative z-10 mx-auto mt-10 h-[17rem] max-w-6xl overflow-hidden sm:h-[24rem]" style={{ perspective: "1400px" }}>
           <div className={`${card} left-[2%] hidden w-28 lg:block`} style={{ transform: "translateY(-50%) rotateY(38deg) scale(.85)" }}>
             <p className="text-[10px] text-ink-muted">Tickets sold</p>
             <p className="text-lg font-semibold">8,420</p>
@@ -79,21 +79,21 @@ export function Hero() {
               <p className="flex justify-between"><span>VIP</span><span>MWK 30k</span></p>
             </div>
           </div>
-          <div className={`${card} left-[24%] w-36 overflow-hidden !p-0 sm:w-44 md:left-[24%]`} style={{ transform: "translateY(-50%) rotateY(14deg)" }}>
-            <RemoteImage src={heroPhoto} alt="Business owner smiling" className="h-44 w-full sm:h-52" />
+          <div className={`${card} left-[4%] w-36 overflow-hidden !p-0 sm:left-[8%] sm:w-44 md:left-[24%]`} style={{ transform: "translateY(-50%) rotateY(14deg)" }}>
+            <RemoteImage src={heroPhoto} alt="Business owner smiling" className="h-36 w-full sm:h-52" />
             <div className="absolute inset-x-2 bottom-2 flex justify-between rounded-xl bg-white/95 px-2 py-1.5 text-[10px]">
               <span><b className="block text-xs">MWK 2.6k</b>Today</span>
               <span><b className="block text-xs">1,200</b>Scans</span>
             </div>
           </div>
-          <div className={`${card} left-1/2 w-44 -translate-x-1/2 sm:w-52`} style={{ transform: "translate(-50%,-50%)" }}>
+          <div className={`${card} right-[4%] w-40 -translate-y-1/2 sm:right-[8%] sm:w-48 md:left-1/2 md:right-auto md:w-52 md:-translate-x-1/2`}>
             <p className="text-[11px] font-semibold">Sales insight</p>
             <svg viewBox="0 0 120 50" className="mt-2 h-20 w-full" aria-hidden>
               <path d="M0 42 L20 36 L40 40 L60 24 L80 28 L100 10 L120 4" fill="none" stroke="#2f8fe8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M0 42 L20 36 L40 40 L60 24 L80 28 L100 10 L120 4 V50 H0Z" fill="#2f8fe8" opacity=".12" />
             </svg>
           </div>
-          <div className={`${card} right-[24%] hidden w-44 !bg-navy-950 !text-white sm:block md:right-[24%]`} style={{ transform: "translateY(-50%) rotateY(-14deg)" }}>
+          <div className={`${card} right-[24%] hidden w-44 !bg-navy-950 !text-white md:right-[24%] md:block`} style={{ transform: "translateY(-50%) rotateY(-14deg)" }}>
             <p className="text-sm font-semibold leading-snug">
               Built for events <span className="text-gold-400">&amp;</span> transport businesses
             </p>

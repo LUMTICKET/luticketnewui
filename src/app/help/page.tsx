@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { PageHero } from "@/components/layout/PageHero";
 
 interface FaqItem {
   category: string;
@@ -141,22 +142,22 @@ export default function HelpCentrePage() {
 
   return (
     <div>
-      <div className="bg-navy-950">
-        <div className="mx-auto max-w-3xl px-4 py-14 text-center sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold text-white">How can we help?</h1>
-          <p className="mt-2 text-navy-200">
-            Search common questions, or browse a topic below.
-          </p>
-          <div className="mx-auto mt-6 max-w-lg">
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search help articles…"
-              className="h-12 w-full rounded-xl border border-line bg-surface px-4 text-sm text-ink placeholder:text-ink-faint focus:border-navy-400"
-            />
-          </div>
+      <PageHero
+        align="center"
+        eyebrow="Help centre"
+        title="How can we help?"
+        intro="Search common questions, or browse a topic below."
+      >
+        <div className="mx-auto max-w-lg">
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search help articles…"
+            aria-label="Search help articles"
+            className="h-13 w-full rounded-full border-0 bg-white px-6 text-sm text-ink shadow-lg placeholder:text-ink-faint"
+          />
         </div>
-      </div>
+      </PageHero>
 
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-wrap gap-2">
@@ -164,7 +165,7 @@ export default function HelpCentrePage() {
             <Link
               key={c.href}
               href={c.href}
-              className="rounded-full border border-line px-4 py-2 text-sm font-medium text-ink hover:border-navy-300"
+              className="rounded-full bg-surface-sunken px-4 py-2 text-sm font-medium text-navy-950 hover:bg-gold-100"
             >
               {c.label}
             </Link>
@@ -184,7 +185,7 @@ export default function HelpCentrePage() {
             results.map((faq) => (
               <details
                 key={faq.question}
-                className="group rounded-2xl border border-line p-5 open:bg-surface-alt"
+                className="group rounded-3xl bg-surface-alt p-5 sm:px-6"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-navy-950">
                   {faq.question}
