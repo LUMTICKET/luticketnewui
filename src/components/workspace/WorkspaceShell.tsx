@@ -222,6 +222,7 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
   const activeHref = items
     .filter((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const isOverview = pathname === workspaceHref(role, "");
   const displayName = user?.name || user?.email || config.label;
 
   const primary = PRIMARY_ACTION[role];
@@ -247,21 +248,21 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
   const auditItem = items.find((item) => item.href.endsWith("/audit"));
   const profileItem = items.find((item) => item.href.endsWith("/profile"));
   const iconBtn =
-    "flex h-10 w-10 items-center justify-center rounded-full text-navy-950 transition-colors hover:bg-navy-50";
+    "flex h-10 w-10 items-center justify-center rounded-full text-navy-100 transition-colors hover:bg-white/10";
 
   return (
     <WorkspaceContext.Provider value={{ role, token, user, profile, profileError, reloadProfile, staffPreview }}>
-      <div className="workspace-shell min-h-screen bg-surface lg:h-dvh lg:min-h-0 lg:overflow-hidden">
-        <div className="flex min-h-screen flex-col bg-surface lg:h-full lg:min-h-0 lg:overflow-hidden">
+      <div className="workspace-shell glass-canvas min-h-screen lg:h-dvh lg:min-h-0 lg:overflow-hidden">
+        <div className="flex min-h-screen flex-col lg:h-full lg:min-h-0 lg:overflow-hidden">
           {/* top bar */}
-          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 bg-surface/95 px-4 backdrop-blur sm:px-6 lg:static lg:h-24 lg:gap-0 lg:px-0 lg:backdrop-blur-none">
+          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 bg-[#061327]/80 px-4 backdrop-blur-xl sm:px-6 lg:static lg:h-20 lg:gap-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none">
             <div
               className={`flex shrink-0 items-center justify-between lg:px-2 ${
-                sidebarCollapsed ? "lg:w-20" : "lg:w-72 lg:px-9"
+                sidebarCollapsed ? "lg:w-24" : "lg:w-72 lg:px-9"
               }`}
             >
               <Link href={config.landing} aria-label={`${config.workspace} home`}>
-                {sidebarCollapsed ? <LogoMark size={26} /> : <Logo markSize={30} />}
+                {sidebarCollapsed ? <LogoMark size={26} tone="light" /> : <Logo markSize={30} tone="light" />}
               </Link>
               <button
                 type="button"
@@ -270,7 +271,7 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
                 aria-expanded={!sidebarCollapsed}
                 aria-controls="workspace-sidebar"
                 title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-                className="hidden h-8 w-8 items-center justify-center rounded-full text-navy-700 transition-colors hover:bg-navy-50 lg:flex"
+                className="hidden h-8 w-8 items-center justify-center rounded-full text-navy-200 transition-colors hover:bg-white/10 lg:flex"
               >
                 <svg
                   width="18"
@@ -299,7 +300,7 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
             </div>
 
             <form onSubmit={runSearch} role="search" className="relative ml-auto hidden max-w-md flex-1 md:block lg:ml-0">
-              <svg className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-faint" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+              <svg className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-navy-300" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
                 <circle cx="11" cy="11" r="6.5" />
                 <path d="M16 16l4 4" />
               </svg>
@@ -308,7 +309,7 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
                 onChange={(event) => setQuery(event.target.value)}
                 aria-label="Search workspace pages"
                 placeholder="Jump to a page…"
-                className="h-11 w-full rounded-full bg-navy-50 pl-11 pr-4 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-gold-500/50"
+                className="h-11 w-full glass-soft rounded-full pl-11 pr-4 text-sm text-white placeholder:text-navy-300 focus:outline-none focus:ring-2 focus:ring-gold-500/50"
               />
             </form>
 
@@ -333,12 +334,12 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
               )}
               <div className="ml-3 flex items-center gap-3">
                 <div className="hidden text-right sm:block">
-                  <p className="max-w-[12rem] truncate text-sm font-medium text-navy-950">{displayName}</p>
-                  <p className="text-xs text-ink-faint">{config.label}</p>
+                  <p className="max-w-[12rem] truncate text-sm font-medium text-white">{displayName}</p>
+                  <p className="text-xs text-navy-300">{config.label}</p>
                 </div>
                 <span
                   aria-hidden
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-950 text-sm font-semibold text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-gold-500 text-sm font-semibold text-navy-950 ring-2 ring-white/20"
                 >
                   {displayName.charAt(0).toUpperCase()}
                 </span>
@@ -346,7 +347,7 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
                   type="button"
                   onClick={signOut}
                   disabled={signingOut}
-                  className="rounded-full px-3 py-1.5 text-sm font-medium text-ink-muted transition-colors hover:bg-navy-50 hover:text-navy-950 disabled:opacity-50"
+                  className="rounded-full px-3 py-1.5 text-sm font-medium text-navy-200 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50"
                 >
                   {signingOut ? "Signing out…" : "Sign out"}
                 </button>
@@ -356,7 +357,7 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
 
           <nav
             aria-label={`${config.workspace} sections`}
-            className="flex gap-2 overflow-x-auto border-b border-line bg-surface px-4 py-2.5 lg:hidden"
+            className="flex gap-2 overflow-x-auto border-b border-white/10 px-4 py-2.5 lg:hidden"
           >
             {items.map((item) => (
               <Link
@@ -365,8 +366,8 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
                 aria-current={item.href === activeHref ? "page" : undefined}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   item.href === activeHref
-                    ? "bg-navy-950 text-white"
-                    : "bg-navy-50 text-ink-muted hover:text-navy-950"
+                    ? "bg-gold-500 text-navy-950"
+                    : "bg-white/10 text-navy-100 hover:text-white"
                 }`}
               >
                 {item.label}
@@ -378,8 +379,8 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
             {/* sidebar */}
             <aside
               id="workspace-sidebar"
-              className={`hidden shrink-0 flex-col overflow-hidden rounded-tr-[3rem] bg-navy-950 text-navy-100 transition-[width] duration-200 lg:flex ${
-                sidebarCollapsed ? "w-20" : "w-72"
+              className={`glass hidden shrink-0 flex-col overflow-hidden rounded-[2rem] bg-navy-950/60 text-navy-100 transition-[width] duration-200 lg:mb-5 lg:ml-5 lg:flex ${
+                sidebarCollapsed ? "w-[4.5rem]" : "w-64"
               }`}
             >
               <div className={`pb-2 pt-9 ${sidebarCollapsed ? "px-4" : "px-8"}`}>
@@ -387,7 +388,7 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
                   href={workspaceHref(role, primary.slug)}
                   aria-label={sidebarCollapsed ? primary.label : undefined}
                   title={sidebarCollapsed ? primary.label : undefined}
-                  className={`flex h-11 w-full items-center justify-center rounded-full bg-white text-sm font-semibold text-navy-950 transition-colors hover:bg-gold-100 ${
+                  className={`flex h-11 w-full items-center justify-center rounded-full bg-white text-sm font-semibold text-navy-950 transition-colors hover:bg-gold-200 ${
                     sidebarCollapsed ? "" : "px-2"
                   }`}
                 >
@@ -397,7 +398,7 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
 
               <nav
                 aria-label={`${config.workspace} navigation`}
-                className={`workspace-scrollbar workspace-scrollbar-dark min-h-0 flex-1 overflow-y-auto pb-4 pt-4 ${
+                className={`glass-scrollbar min-h-0 flex-1 overflow-y-auto pb-4 pt-4 ${
                   sidebarCollapsed ? "px-2" : "px-5"
                 }`}
               >
@@ -421,7 +422,7 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
                               sidebarCollapsed ? "justify-center px-0" : "gap-3 px-3"
                             } ${
                               active
-                                ? "bg-white/15 font-semibold text-white"
+                                ? "bg-white/15 font-semibold text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]"
                                 : "font-medium text-navy-200 hover:bg-white/8 hover:text-white"
                             }`}
                           >
@@ -462,7 +463,7 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
               </div>
             </aside>
 
-            <main className="workspace-scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain px-4 pb-24 pt-8 sm:px-6 lg:px-12">
+            <main className="glass-scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain px-4 pb-16 pt-4 sm:px-6 lg:px-6">
               <div className="w-full">
                 {staffPreview && (
                   <p role="note" className="mb-6 rounded-xl bg-warning-surface px-4 py-3 text-sm text-warning">
@@ -471,7 +472,11 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
                     NEXT_PUBLIC_STAFF_EMAIL_DOMAINS) before go-live.
                   </p>
                 )}
-                {children}
+                {isOverview ? (
+                  children
+                ) : (
+                  <div className="rounded-[2rem] bg-white p-5 text-ink shadow-2xl shadow-black/30 sm:p-8">{children}</div>
+                )}
               </div>
             </main>
           </div>

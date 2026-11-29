@@ -129,3 +129,48 @@ body {
     overflow: hidden;
   }
 }
+
+/* ---------- Workspace glass theme ----------
+ * Dark navy canvas with soft gold / blue light behind frosted panels.
+ * Only used inside the workspace shell; the public site stays light. */
+.glass-canvas {
+  background:
+    radial-gradient(60rem 38rem at 78% -8%, rgb(204 159 47 / 0.34), transparent 62%),
+    radial-gradient(46rem 34rem at 4% 108%, rgb(55 98 155 / 0.38), transparent 60%),
+    radial-gradient(34rem 26rem at 52% 60%, rgb(204 159 47 / 0.08), transparent 70%),
+    linear-gradient(135deg, #061327 0%, #0a1c38 48%, #0b1830 100%);
+  color: #e8eefa;
+}
+
+.glass {
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04));
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 18px 40px -22px rgb(0 0 0 / 0.55);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+
+.glass-soft {
+  background: rgb(255 255 255 / 0.07);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.glass-scrollbar {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.22) transparent;
+}
+.glass-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+.glass-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.glass-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.22);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-canvas * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
