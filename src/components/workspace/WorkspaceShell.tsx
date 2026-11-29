@@ -522,9 +522,6 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
                     Business ID <span className="font-mono font-semibold text-white">{user.businessId}</span>
                   </p>
                 )}
-                <Link href="/" className="font-semibold text-white hover:text-gold-300">
-                  Lumticket public site ↗
-                </Link>
               </div>
             </aside>
 
@@ -653,9 +650,6 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
                     <div className="mt-5 flex flex-col gap-2 border-t border-white/10 pt-4 text-sm">
                       <Link href="/help" onClick={() => setMoreOpen(false)} className="glass-soft rounded-2xl px-4 py-3 font-medium text-white">
                         Help centre
-                      </Link>
-                      <Link href="/" className="glass-soft rounded-2xl px-4 py-3 font-medium text-white">
-                        Lumticket public site ↗
                       </Link>
                       <button
                         type="button"

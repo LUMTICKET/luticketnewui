@@ -37,10 +37,6 @@ export default async function LoginPage(props: PageProps<"/login">) {
               New to Lumticket?{" "}
               <Link href={signupHref} className={linkClass}>Create an account</Link>
             </p>
-            <p>
-              Lumina Holdings staff?{" "}
-              <Link href="/login?portal=staff" className={linkClass}>Staff sign-in</Link>
-            </p>
           </>
         )
       }
