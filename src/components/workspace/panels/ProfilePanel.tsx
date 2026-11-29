@@ -8,7 +8,7 @@ import { updateBusinessProfile } from "@/lib/operations";
 import { getRegistrationStatus, registerBusiness } from "@/lib/auth-flow";
 import { fetchBusinessTypes, type BusinessType } from "@/lib/business-types";
 import { ROLES, clearSignupDraft, getSignupDraft } from "@/lib/roles";
-import { Card, PageHeader, inputClass } from "../ui";
+import { Card, IconButton, PageHeader, inputClass } from "../ui";
 import { useWorkspace } from "../WorkspaceContext";
 import { PayoutAccountCard } from "../PayoutAccountCard";
 
@@ -318,18 +318,33 @@ export function BusinessProfilePanel() {
               </div>
             </form>
           ) : (
-            <Button
-              type="button"
-              variant="outline"
-              size="md"
-              className="mt-6"
-              onClick={() => {
-                setError("");
-                setEditing(true);
-              }}
-            >
-              {missingFields.length > 0 ? "Complete business details" : "Edit business details"}
-            </Button>
+            missingFields.length > 0 ? (
+              <Button
+                type="button"
+                variant="accent"
+                size="md"
+                className="mt-6"
+                onClick={() => {
+                  setError("");
+                  setEditing(true);
+                }}
+              >
+                Complete business details
+              </Button>
+            ) : (
+              <div className="mt-6">
+                <IconButton
+                  icon="edit"
+                  label="Edit business details"
+                  tone="gold"
+                  size={40}
+                  onClick={() => {
+                    setError("");
+                    setEditing(true);
+                  }}
+                />
+              </div>
+            )
           )}
         </Card>
       )}

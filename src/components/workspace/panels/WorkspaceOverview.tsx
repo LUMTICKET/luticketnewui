@@ -492,7 +492,7 @@ export function WorkspaceOverview() {
                   type="button"
                   onClick={() => setSlideIndex((i) => (i + 1) % slides.length)}
                   aria-label={`Show next ticket (${(slideIndex % slides.length) + 1} of ${slides.length})`}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy-950 text-white ring-1 ring-white/20 transition-colors hover:bg-gold-500 hover:text-navy-950"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-action text-on-action ring-1 ring-white/20 transition-colors hover:bg-gold-500 hover:text-navy-950"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d="M9 5l7 7-7 7" />

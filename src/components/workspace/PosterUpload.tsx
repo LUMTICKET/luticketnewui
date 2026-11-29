@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { IconButton } from "./ui";
 import { POSTER_ACCEPT, posterSrc, preparePoster } from "@/lib/poster";
 import { updateEventPoster } from "@/lib/auth";
 
@@ -60,13 +61,9 @@ export function PosterUpload({
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-start">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={value} alt="Poster preview" className="max-h-72 w-full max-w-[16rem] rounded-xl border border-line object-cover" />
-          <div className="flex gap-3 text-sm font-semibold">
-            <button type="button" disabled={disabled || working} onClick={() => inputRef.current?.click()} className="text-navy-950 hover:text-gold-600">
-              Replace
-            </button>
-            <button type="button" disabled={disabled || working} onClick={() => onChange(null)} className="text-ink-muted underline hover:text-navy-950">
-              Remove
-            </button>
+          <div className="flex gap-2">
+            <IconButton icon="image" label="Replace poster" tone="gold" disabled={disabled || working} onClick={() => inputRef.current?.click()} />
+            <IconButton icon="trash" label="Remove poster" tone="danger" disabled={disabled || working} onClick={() => onChange(null)} />
           </div>
         </div>
       ) : (
@@ -156,15 +153,10 @@ export function PosterEditor({
         </div>
       )}
       <input ref={inputRef} type="file" accept={POSTER_ACCEPT} className="sr-only" aria-label={`Upload poster for ${title}`} disabled={busy} onChange={(e) => void pick(e.target.files?.[0])} />
-      <div className="mt-2 flex gap-4 text-sm font-semibold">
-        <button type="button" disabled={busy} onClick={() => inputRef.current?.click()} className="text-navy-950 hover:text-gold-600">
-          {busy ? "Saving…" : current ? "Change poster" : "Add poster"}
-        </button>
-        {current && (
-          <button type="button" disabled={busy} onClick={() => void save(null)} className="text-ink-muted underline hover:text-navy-950">
-            Remove
-          </button>
-        )}
+      <div className="mt-2 flex items-center gap-2">
+        <IconButton icon="image" label={current ? "Change poster" : "Add poster"} tone="gold" disabled={busy} onClick={() => inputRef.current?.click()} />
+        {current && <IconButton icon="trash" label="Remove poster" tone="danger" disabled={busy} onClick={() => void save(null)} />}
+        {busy && <span className="text-xs text-ink-muted">Saving…</span>}
       </div>
       {error && <p role="alert" className="mt-1 text-xs text-error">{error}</p>}
       {note && <p role="status" className="mt-1 text-xs text-success">{note}</p>}

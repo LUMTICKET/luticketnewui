@@ -24,7 +24,7 @@ import {
 } from "@/lib/auth";
 import { formatPrice } from "@/lib/format";
 import { workspaceHref } from "@/lib/workspace-nav";
-import { Card, PageHeader, inputClass } from "../ui";
+import { Card, IconButton, PageHeader, inputClass } from "../ui";
 import { ProfileGate } from "../shared";
 import { PosterEditor, PosterUpload } from "../PosterUpload";
 import { PayoutAccountCard } from "../PayoutAccountCard";
@@ -279,9 +279,9 @@ function EventList({
               image={item.image}
               onSaved={(image) => setEvents((prev) => prev && prev.map((e) => (e.id === item.id ? { ...e, image } : e)))}
             />
-            <div className="mb-3 flex flex-wrap gap-3 text-sm font-semibold">
-              <button type="button" onClick={() => void openEditor(item)} className="text-navy-950 underline">Edit / republish</button>
-              <button type="button" disabled={saving} onClick={() => void removeEvent(item)} className="text-error underline">Delete</button>
+            <div className="mb-3 flex items-center justify-end gap-2">
+              <IconButton icon="edit" label="Edit and republish" tone="gold" onClick={() => void openEditor(item)} />
+              <IconButton icon="trash" label="Delete listing" tone="danger" disabled={saving} onClick={() => void removeEvent(item)} />
             </div>
             {editingId === item.id && (
               <div className="mb-4 rounded-xl border border-line bg-surface-alt p-4">
@@ -290,7 +290,7 @@ function EventList({
                 <div className="mt-3 grid gap-3">
                   <label className="text-xs font-medium text-ink">Event title<input value={editTitle} onChange={(e) => setEditTitle(e.target.value)} className={`mt-1 ${inputClass} h-11 w-full`} /></label>
                   <label className="text-xs font-medium text-ink">Location<input value={editLocation} onChange={(e) => setEditLocation(e.target.value)} className={`mt-1 ${inputClass} h-11 w-full`} /></label>
-                  <label className="text-xs font-medium text-ink">Description<textarea value={editDescription} onChange={(e) => setEditDescription(e.target.value)} rows={3} className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm" /></label>
+                  <label className="text-xs font-medium text-ink">Description<textarea value={editDescription} onChange={(e) => setEditDescription(e.target.value)} rows={3} className="mt-1 w-full rounded-xl border border-line px-3 py-2 text-sm" /></label>
                   <label className="text-xs font-medium text-ink">Event date / time<input type="datetime-local" value={editDate} onChange={(e) => setEditDate(e.target.value)} className={`mt-1 ${inputClass} h-11 w-full`} /></label>
                   <div className="flex flex-wrap gap-2">
                     <button type="button" disabled={saving} onClick={() => void extendDate(item)} className="rounded-lg border border-line px-3 py-2 text-xs font-semibold text-navy-950">Extend date only — free</button>
@@ -302,7 +302,7 @@ function EventList({
                         <input aria-label="Ticket name" value={ticket.name} onChange={(e) => setEditTickets((prev) => prev.map((t, i) => i === index ? { ...t, name: e.target.value } : t))} placeholder="Ticket name" className={inputClass} />
                         <input aria-label="Ticket price" type="number" min={0} value={ticket.price} onChange={(e) => setEditTickets((prev) => prev.map((t, i) => i === index ? { ...t, price: Number(e.target.value) } : t))} className={inputClass} />
                         <input aria-label="Ticket capacity" type="number" min={1} value={ticket.capacity} onChange={(e) => setEditTickets((prev) => prev.map((t, i) => i === index ? { ...t, capacity: Number(e.target.value) } : t))} className={inputClass} />
-                        <button type="button" onClick={() => setEditTickets((prev) => prev.filter((_, i) => i !== index))} className="text-xs text-error underline">Remove</button>
+                        <IconButton icon="trash" label="Remove ticket type" tone="danger" size={32} onClick={() => setEditTickets((prev) => prev.filter((_, i) => i !== index))} />
                       </div>
                     ))}
                   </div>
@@ -310,10 +310,10 @@ function EventList({
                     <p className="text-sm font-semibold">Publishing fee {publishingFee ? `· ${formatPrice(publishingFee.amount, publishingFee.currency)}` : "· loading…"}</p>
                     <PaymentChoice idPrefix={`republish-${item.id}`} method={method} onMethodChange={setMethod} phone={phone} onPhoneChange={setPhone} />
                     {checkoutUrl && <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-semibold underline">Continue to secure checkout</a>}
-                    <button type="button" disabled={saving} onClick={() => void payAndRepublish(item)} className="mt-3 w-full rounded-lg bg-navy-950 px-4 py-3 text-sm font-semibold text-white disabled:opacity-50">{saving ? "Verifying / saving…" : pendingPaymentId ? "Verify payment & republish" : "Pay publishing fee & republish"}</button>
+                    <button type="button" disabled={saving} onClick={() => void payAndRepublish(item)} className="mt-3 w-full rounded-xl bg-action px-4 py-3 text-sm font-semibold text-on-action hover:bg-action-hover disabled:opacity-50">{saving ? "Verifying / saving…" : pendingPaymentId ? "Verify payment & republish" : "Pay publishing fee & republish"}</button>
                   </div>
                   {actionMessage && <p role="status" className="text-xs text-ink-muted">{actionMessage}</p>}
-                  <button type="button" onClick={() => setEditingId(null)} className="text-left text-xs font-semibold underline">Close editor</button>
+                  <div><IconButton icon="close" label="Close editor" onClick={() => setEditingId(null)} /></div>
                 </div>
               </div>
             )}
@@ -335,7 +335,7 @@ function EventList({
                   <span>{sold}/{capacity} ({capacity > 0 ? Math.round((sold / capacity) * 100) : 0}%)</span>
                 </div>
                 <div className="mt-1 h-2 rounded-full bg-surface-alt">
-                  <div className="h-2 rounded-full bg-navy-950" style={{ width: `${capacity > 0 ? Math.round((sold / capacity) * 100) : 0}%` }} />
+                  <div className="h-2 rounded-full bg-gradient-to-r from-gold-500 to-gold-300" style={{ width: `${capacity > 0 ? Math.round((sold / capacity) * 100) : 0}%` }} />
                 </div>
                 <p className="mt-2 text-xs text-ink-faint">
                   {tickets.length} ticket type{tickets.length === 1 ? "" : "s"}
@@ -749,7 +749,7 @@ function CreateEventForm({
                     aria-checked={direct === value}
                     onClick={() => setDirect(value)}
                     className={`h-10 rounded-full border px-4 text-sm font-medium ${
-                      direct === value ? "border-navy-950 bg-navy-950 text-white" : "border-line text-ink hover:border-navy-300"
+                      direct === value ? "border-action bg-action text-on-action" : "border-line text-ink hover:border-navy-300"
                     }`}
                   >
                     {value ? "Direct" : "With stops"}

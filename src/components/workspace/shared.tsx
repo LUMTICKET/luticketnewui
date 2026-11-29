@@ -40,7 +40,7 @@ export function ProfileGate({
         </p>
         <Link
           href={workspaceHref(role, "profile")}
-          className="mt-4 inline-flex h-11 items-center justify-center rounded-full bg-gold-500 px-5 text-sm font-semibold text-navy-950 hover:bg-gold-400"
+          className="mt-4 inline-flex h-11 items-center justify-center rounded-full bg-gold-500 px-5 text-sm font-semibold text-on-gold hover:bg-gold-400"
         >
           Set up business profile
         </Link>

@@ -75,14 +75,14 @@ export function FinanceChart({ days, series, currency }: { days: Date[]; series:
 
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="#e4e1d8" strokeWidth={1} />
-            <text x={PAD.left - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill="#8792a6">{compact(t)}</text>
+            <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="#ffffff" strokeOpacity={0.12} strokeDasharray="3 5" strokeWidth={1} />
+            <text x={PAD.left - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill="#8aabd6">{compact(t)}</text>
           </g>
         ))}
 
         {days.map((d, i) =>
           i % labelEvery === 0 || i === count - 1 ? (
-            <text key={d.toISOString()} x={x(i)} y={H - 12} textAnchor="middle" fontSize={11} fill="#8792a6">{dayLabel(d)}</text>
+            <text key={d.toISOString()} x={x(i)} y={H - 12} textAnchor="middle" fontSize={11} fill="#8aabd6">{dayLabel(d)}</text>
           ) : null,
         )}
 
@@ -103,15 +103,15 @@ export function FinanceChart({ days, series, currency }: { days: Date[]; series:
 
         {hover !== null && (
           <g>
-            <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + innerH} stroke="#042045" strokeOpacity={0.25} strokeWidth={1} />
-            {series.map((s) => <circle key={s.key} cx={x(hover)} cy={y(s.values[hover] ?? 0)} r={4.5} fill="#fff" stroke={s.color} strokeWidth={2.5} />)}
+            <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + innerH} stroke="#ffffff" strokeOpacity={0.35} strokeWidth={1} />
+            {series.map((s) => <circle key={s.key} cx={x(hover)} cy={y(s.values[hover] ?? 0)} r={4.5} fill="#0a1c38" stroke={s.color} strokeWidth={2.5} />)}
           </g>
         )}
       </svg>
 
       {hover !== null && (
         <div
-          className="pointer-events-none absolute top-2 z-10 min-w-40 rounded-lg border border-line bg-white px-3 py-2 text-xs shadow-lg"
+          className="pointer-events-none absolute top-2 z-10 min-w-40 rounded-xl border border-white/15 bg-[#0a1c38]/95 px-3 py-2 text-xs shadow-xl backdrop-blur"
           style={{ left: `${tipLeft}%`, transform: `translateX(${tipLeft > 60 ? "-105%" : "5%"})` }}
         >
           <p className="font-semibold text-navy-950">{days[hover]?.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}</p>

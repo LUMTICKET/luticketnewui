@@ -209,7 +209,7 @@ export function ScanPanel({
 // Finance & settlements (operator view)
 // ---------------------------------------------------------------------------
 // Lumticket brand colours for the finance graph (navy + gold, see globals.css).
-const FINANCE_COLORS = { revenue: "#042045", commission: "#cc9f2f", fees: "#5a83bc" } as const;
+const FINANCE_COLORS = { revenue: "#f4f7fd", commission: "#e6c56b", fees: "#6fa0e0" } as const;
 const RANGES = [7, 30, 90] as const;
 
 function startOfDay(d: Date) {
@@ -306,7 +306,7 @@ export function FinancePanel() {
                 type="button"
                 aria-pressed={range === r}
                 onClick={() => setRange(r)}
-                className={`rounded-md px-3 py-1 text-xs font-semibold transition ${range === r ? "bg-navy-950 text-white" : "text-ink-muted hover:text-navy-950"}`}
+                className={`rounded-md px-3 py-1 text-xs font-semibold transition ${range === r ? "bg-action text-on-action" : "text-ink-muted hover:text-navy-950"}`}
               >
                 {r}d
               </button>
@@ -449,7 +449,7 @@ export function OrganizerReportsPanel() {
                     </span>
                   </div>
                   <div className="mt-1 h-2 rounded-full bg-surface-alt">
-                    <div className="h-2 rounded-full bg-navy-950" style={{ width: `${soldPct}%` }} />
+                    <div className="h-2 rounded-full bg-gradient-to-r from-gold-500 to-gold-300" style={{ width: `${soldPct}%` }} />
                   </div>
                 </div>
               </Card>
@@ -633,7 +633,7 @@ export function PosSellPanel() {
                     setItem("");
                   }}
                   className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                    kind === k ? "bg-navy-950 text-white" : "bg-surface-alt text-ink-muted hover:text-navy-950"
+                    kind === k ? "bg-action text-on-action" : "bg-surface-alt text-ink-muted hover:text-navy-950"
                   }`}
                 >
                   {typeLabel[k]}
@@ -758,7 +758,7 @@ export function PosSellPanel() {
                   aria-checked={method === m}
                   onClick={() => setMethod(m)}
                   className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                    method === m ? "bg-navy-950 text-white" : "bg-surface-alt text-ink-muted hover:text-navy-950"
+                    method === m ? "bg-action text-on-action" : "bg-surface-alt text-ink-muted hover:text-navy-950"
                   }`}
                 >
                   {m === "cash" ? "Cash" : "Mobile money"}

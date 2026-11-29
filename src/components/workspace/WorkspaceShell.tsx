@@ -475,7 +475,7 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
                 {isOverview ? (
                   children
                 ) : (
-                  <div className="rounded-[2rem] bg-white p-5 text-ink shadow-2xl shadow-black/30 sm:p-8">{children}</div>
+                  <div className="glass-content px-1 pb-4 pt-2 sm:px-2">{children}</div>
                 )}
               </div>
             </main>
