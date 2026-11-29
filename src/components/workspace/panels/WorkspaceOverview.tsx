@@ -114,16 +114,6 @@ function ventureLabel(user: AuthUser | null) {
 }
 
 
-/** Display label for the account's business type — API name first, prettified slug as fallback. */
-function ventureLabel(user: AuthUser | null) {
-  const name = user?.businessType?.name;
-  if (name) return name;
-  const slug = businessTypeFromServer(user)?.slug;
-  if (!slug) return null;
-  const words = slug.replace(/-/g, " ");
-  return words.charAt(0).toUpperCase() + words.slice(1);
-}
-
 interface SaleRow {
   id: string;
   event: string;
