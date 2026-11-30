@@ -175,3 +175,37 @@ export function listPublicEvents(params: { country?: string; q?: string } = {}) 
   const query = search.toString();
   return publicApiRequest<unknown>(`/api/catalog/events${query ? `?${query}` : ""}`);
 }
+
+// ---- Forgotten password ------------------------------------------------------------------------
+// 1. forgot-password: the API emails a 6-digit code to the email on the account.
+// 2. forgot-password/verify: the code is exchanged for a single-use resetToken.
+// 3. reset-password: the resetToken + the new password change the password (every session is signed out).
+
+export interface PasswordResetChallenge {
+  challengeToken: string;
+  /** Where the code went, e.g. `o***@example.com` (or "the email on your account"). */
+  maskedDestination: string;
+  /** Seconds the code stays valid (600 = 10 minutes). */
+  expiresIn: number;
+}
+
+/** Business ID, email or phone -> a code is emailed to the account's email. Same answer for unknown accounts. */
+export async function requestPasswordReset(identifier: string): Promise<PasswordResetChallenge> {
+  const data = await authRequest<Record<string, unknown>>("/api/auth/forgot-password", { identifier });
+  return {
+    challengeToken: String(data.challengeToken ?? ""),
+    maskedDestination: String(data.maskedDestination ?? "the email on your account"),
+    expiresIn: Number(data.expiresIn ?? 600),
+  };
+}
+
+/** Checks the emailed code. 401 wrong code, 410 expired, 429 too many wrong tries. */
+export async function verifyPasswordResetCode(challengeToken: string, code: string): Promise<{ resetToken: string }> {
+  const data = await authRequest<Record<string, unknown>>("/api/auth/forgot-password/verify", { challengeToken, code });
+  return { resetToken: String(data.resetToken ?? "") };
+}
+
+/** Sets the new password. The API signs the account out everywhere and emails the owner. */
+export function resetPasswordWithToken(resetToken: string, newPassword: string) {
+  return authRequest<{ success: boolean }>("/api/auth/reset-password", { resetToken, newPassword });
+}

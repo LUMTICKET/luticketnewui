@@ -41,7 +41,7 @@ export default async function LoginPage(props: PageProps<"/login">) {
         )
       }
     >
-      <AuthForm mode="login" portal={staffPortal ? "staff" : undefined} next={next} />
+      <AuthForm mode="login" portal={staffPortal ? "staff" : undefined} next={next} passwordReset={params.reset === "1"} />
     </AuthShell>
   );
 }

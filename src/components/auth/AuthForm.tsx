@@ -58,10 +58,13 @@ export function AuthForm({
   mode,
   portal,
   next,
+  passwordReset,
 }: {
   mode: AuthMode;
   portal?: "staff";
   next?: string | null;
+  /** Shown after a successful password reset (login?reset=1). */
+  passwordReset?: boolean;
 }) {
   const router = useRouter();
   const isSignup = mode === "signup";
@@ -231,6 +234,12 @@ export function AuthForm({
         </div>
       )}
 
+      {passwordReset && !isSignup && (
+        <p role="status" className="mt-5 rounded-lg bg-success-surface px-3 py-2 text-sm text-success">
+          Your password was changed. Log in with your new password.
+        </p>
+      )}
+
       <form
         className="mt-6 flex flex-col gap-4"
         onSubmit={handleSubmit}
@@ -351,7 +360,7 @@ export function AuthForm({
               <input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} className="h-4 w-4 accent-navy-950" />
               Keep me signed in
             </label>
-            <Link href="/help" className="text-ink-muted hover:text-navy-950">Forgot password?</Link>
+            <Link href="/forgot-password" className="text-ink-muted hover:text-navy-950">Forgot password?</Link>
           </div>
         )}
 
