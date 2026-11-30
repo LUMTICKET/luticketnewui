@@ -6,7 +6,7 @@ import { PageHero } from "./PageHero";
 
 /** Pages that render their own <PageHero> (nav included), or are standalone screens. */
 const OWN_HERO = ["/business", "/contact", "/help", "/about", "/legal", "/offline"];
-const STANDALONE = ["/login", "/signup"];
+const STANDALONE = ["/login", "/signup", "/forgot-password"];
 
 const ROUTES: { prefix: string; eyebrow: string; title: string; intro?: string }[] = [
   { prefix: "/bus", eyebrow: "Bus tickets", title: "Find your bus", intro: "Search routes and pick your seat." },
