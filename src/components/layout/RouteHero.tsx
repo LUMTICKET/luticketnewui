@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { isWorkspacePath } from "@/lib/roles";
 import { PageHero } from "./PageHero";
 
 /** Pages that render their own <PageHero> (nav included), or are standalone screens. */
@@ -8,12 +9,6 @@ const OWN_HERO = ["/business", "/contact", "/help", "/about", "/legal", "/offlin
 const STANDALONE = ["/login", "/signup"];
 
 const ROUTES: { prefix: string; eyebrow: string; title: string; intro?: string }[] = [
-  { prefix: "/bus-operator", eyebrow: "Workspace", title: "Bus operator workspace", intro: "Routes, schedules, fleet and payouts." },
-  { prefix: "/organizer", eyebrow: "Workspace", title: "Organizer workspace", intro: "Events, tickets, gate scanning and payouts." },
-  { prefix: "/courier", eyebrow: "Workspace", title: "Courier workspace", intro: "Parcels, drivers and deliveries." },
-  { prefix: "/agent", eyebrow: "Workspace", title: "Agent workspace", intro: "Sell tickets and register parcels in person." },
-  { prefix: "/admin", eyebrow: "Platform", title: "Admin console", intro: "Verification, operators and support." },
-  { prefix: "/dashboard", eyebrow: "Workspace", title: "Your workspace" },
   { prefix: "/bus", eyebrow: "Bus tickets", title: "Find your bus", intro: "Search routes and pick your seat." },
   { prefix: "/events", eyebrow: "Events", title: "Find an event", intro: "Browse events and book your tickets." },
   { prefix: "/parcels", eyebrow: "Parcels", title: "Send and track parcels", intro: "Register a parcel and follow it to delivery." },
@@ -28,7 +23,7 @@ const matches = (path: string, prefix: string) => path === prefix || path.starts
 
 export function RouteHero() {
   const pathname = usePathname();
-  if (pathname === "/") return null;
+  if (pathname === "/" || isWorkspacePath(pathname) || matches(pathname, "/dashboard")) return null;
   if ([...STANDALONE, ...OWN_HERO].some((p) => matches(pathname, p))) return null;
   const route = ROUTES.find((r) => matches(pathname, r.prefix));
   return (
